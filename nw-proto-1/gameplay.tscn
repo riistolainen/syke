@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://d3x1ntrlwtsur"]
+
+[ext_resource type="Script" uid="uid://csmb1l3s0t01h" path="res://movement.gd" id="1_oe8ih"]
+[ext_resource type="Script" uid="uid://xqafsvstfa7m" path="res://camera_2d.gd" id="1_smepj"]
+[ext_resource type="Script" uid="uid://dh263lbelif06" path="res://cpu_particles_2d_thrust.gd" id="2_fbudy"]
+[ext_resource type="Texture2D" uid="uid://cw2dc3rxwyv08" path="res://Assets/pxArt_ship_alpha.png" id="3_0m7cd"]
+[ext_resource type="Texture2D" uid="uid://cu67oinqummk" path="res://Assets/bgSpace.png" id="3_smepj"]
+[ext_resource type="Script" uid="uid://d6f7no2xm8b3" path="res://cpu_particles_2d_movement_guide.gd" id="4_0m7cd"]
+[ext_resource type="Script" uid="uid://cjw6ype2b81ho" path="res://planet.gd" id="5_cbffv"]
+[ext_resource type="Texture2D" uid="uid://c53q60iatey28" path="res://Assets/planet.png" id="8_0m7cd"]
+
+[sub_resource type="Gradient" id="Gradient_fbudy"]
+offsets = PackedFloat32Array(0.10526316, 0.71710527)
+
+[sub_resource type="Gradient" id="Gradient_0m7cd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2ihbs"]
+radius = 5.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0m7cd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0m7cd"]
+
+[node name="gameScreen" type="Node2D" unique_id=1958839601]
+
+[node name="Player2D" type="CharacterBody2D" parent="." unique_id=336122461]
+disable_mode = 2
+motion_mode = 1
+velocity = Vector2(28375.465, 28375.465)
+script = ExtResource("1_oe8ih")
+
+[node name="CPUParticles2D_thrust" type="CPUParticles2D" parent="Player2D" unique_id=704927209]
+emitting = false
+amount = 100
+lifetime = 0.1
+one_shot = true
+randomness = 0.5
+direction = Vector2(-1, 0)
+spread = 10.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 500.0
+color = Color(1, 0.30588236, 0, 1)
+color_ramp = SubResource("Gradient_fbudy")
+color_initial_ramp = SubResource("Gradient_0m7cd")
+script = ExtResource("2_fbudy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player2D" unique_id=977855841]
+shape = SubResource("CircleShape2D_2ihbs")
+
+[node name="Sprite2D_ship" type="Sprite2D" parent="Player2D/CollisionShape2D" unique_id=2051249417]
+z_index = 1
+z_as_relative = false
+texture = ExtResource("3_0m7cd")
+
+[node name="CPUParticles2D_movement_guide" type="CPUParticles2D" parent="Player2D/CollisionShape2D/Sprite2D_ship" unique_id=1907746459]
+emitting = false
+amount = 35
+lifetime = 10.0
+speed_scale = 4.0
+direction = Vector2(0, 0)
+spread = 0.0
+gravity = Vector2(0, 0)
+script = ExtResource("4_0m7cd")
+changedAmount = 500
+
+[node name="Camera2D" type="Camera2D" parent="Player2D/CollisionShape2D/Sprite2D_ship" unique_id=208756097]
+limit_enabled = false
+position_smoothing_speed = 1.0
+rotation_smoothing_speed = 1.0
+editor_draw_limits = true
+editor_draw_drag_margin = true
+script = ExtResource("1_smepj")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1004304527]
+layer = -1
+follow_viewport_enabled = true
+
+[node name="Parallax2D" type="Parallax2D" parent="CanvasLayer" unique_id=895666986]
+z_index = -1
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(1152, 648)
+repeat_times = 5
+
+[node name="Sprite2D_space" type="Sprite2D" parent="CanvasLayer/Parallax2D" unique_id=605475377]
+z_index = -2
+z_as_relative = false
+texture = ExtResource("3_smepj")
+
+[node name="Planet" type="Node2D" parent="." unique_id=586738392]
+position = Vector2(200, 100)
+scale = Vector2(1.5, 1.5)
+script = ExtResource("5_cbffv")
+G = 2.0
+rangeMax = 200.0
+
+[node name="Sprite2D_reference" type="Sprite2D" parent="Planet" unique_id=479752164]
+texture = ExtResource("8_0m7cd")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Planet" unique_id=167861319]
+scale = Vector2(1.1, 1.1)
+disable_mode = 1
+physics_material_override = SubResource("PhysicsMaterial_0m7cd")
+constant_angular_velocity = 0.017453292
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet/StaticBody2D" unique_id=704664880]
+shape = SubResource("CircleShape2D_0m7cd")

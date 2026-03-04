@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://d3x1ntrlwtsur"]
+
+[ext_resource type="Script" uid="uid://csmb1l3s0t01h" path="res://movement.gd" id="1_oe8ih"]
+[ext_resource type="Script" uid="uid://xqafsvstfa7m" path="res://camera_2d.gd" id="1_smepj"]
+[ext_resource type="Texture2D" uid="uid://tlv0jbpwbi7a" path="res://pxArt.png" id="2_xuee5"]
+[ext_resource type="Texture2D" uid="uid://cu67oinqummk" path="res://Assets/bgSpace.png" id="3_smepj"]
+[ext_resource type="Script" uid="uid://cs0e4nwe14si" path="res://parallax_2d.gd" id="3_xuee5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wtcfe"]
+
+[node name="gameScreen" type="Node2D" unique_id=1958839601]
+
+[node name="Player2D" type="CharacterBody2D" parent="." unique_id=336122461]
+position = Vector2(100, 100)
+motion_mode = 1
+script = ExtResource("1_oe8ih")
+
+[node name="Sprite2D_ship" type="Sprite2D" parent="Player2D" unique_id=2051249417]
+z_index = 1
+texture = ExtResource("2_xuee5")
+
+[node name="Camera2D" type="Camera2D" parent="Player2D/Sprite2D_ship" unique_id=208756097]
+ignore_rotation = false
+zoom = Vector2(2, 2)
+process_callback = 0
+limit_enabled = false
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true
+editor_draw_limits = true
+script = ExtResource("1_smepj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player2D" unique_id=585943908]
+shape = SubResource("RectangleShape2D_wtcfe")
+disabled = true
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=895666986]
+show_behind_parent = true
+scroll_offset = Vector2(1, 1)
+repeat_size = Vector2(1200, 1200)
+repeat_times = 5
+follow_viewport = false
+script = ExtResource("3_xuee5")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Parallax2D" unique_id=1004304527]
+
+[node name="Sprite2D_space" type="Sprite2D" parent="Parallax2D/CanvasLayer" unique_id=605475377]
+position = Vector2(-599999, -599999)
+texture = ExtResource("3_smepj")

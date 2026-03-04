@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://cebbkurhfnofl"]
+
+[ext_resource type="Script" uid="uid://csmb1l3s0t01h" path="res://movement.gd" id="1_0e48y"]
+[ext_resource type="Texture2D" uid="uid://cu67oinqummk" path="res://Assets/bgSpace.png" id="1_wtcfe"]
+[ext_resource type="Texture2D" uid="uid://tlv0jbpwbi7a" path="res://pxArt.png" id="2_epypp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wtcfe"]
+
+[node name="Player" type="Node2D"]
+
+[node name="Player2D" type="CharacterBody2D" parent="."]
+position = Vector2(100, 100)
+input_pickable = true
+motion_mode = 1
+script = ExtResource("1_0e48y")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player2D"]
+z_index = 1
+texture = ExtResource("2_epypp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player2D"]
+shape = SubResource("RectangleShape2D_wtcfe")
+disabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+top_level = true
+texture = ExtResource("1_wtcfe")
+centered = false
+
+[node name="Parallax2D" type="Parallax2D" parent="Sprite2D"]
+show_behind_parent = true
+scale = Vector2(500, 500)
