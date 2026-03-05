@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://d6f7no2xm8b3" path="res://cpu_particles_2d_movement_guide.gd" id="4_0m7cd"]
 [ext_resource type="Script" uid="uid://cjw6ype2b81ho" path="res://planet.gd" id="5_cbffv"]
 [ext_resource type="Texture2D" uid="uid://c53q60iatey28" path="res://Assets/planet.png" id="8_0m7cd"]
+[ext_resource type="Script" uid="uid://djmfvweiyr6u4" path="res://line_edit.gd" id="9_2ihbs"]
 
 [sub_resource type="Gradient" id="Gradient_fbudy"]
 offsets = PackedFloat32Array(0.10526316, 0.71710527)
@@ -88,10 +89,11 @@ z_as_relative = false
 texture = ExtResource("3_smepj")
 
 [node name="Planet" type="Node2D" parent="." unique_id=586738392]
+unique_name_in_owner = true
 position = Vector2(200, 100)
 scale = Vector2(1.5, 1.5)
 script = ExtResource("5_cbffv")
-G = 2.0
+G = 1.0
 rangeMax = 200.0
 
 [node name="Sprite2D_reference" type="Sprite2D" parent="Planet" unique_id=479752164]
@@ -105,3 +107,36 @@ constant_angular_velocity = 0.017453292
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Planet/StaticBody2D" unique_id=704664880]
 shape = SubResource("CircleShape2D_0m7cd")
+
+[node name="CanvasUI" type="CanvasLayer" parent="." unique_id=74722132]
+layer = 10
+
+[node name="Control" type="Control" parent="CanvasUI" unique_id=1173332560]
+layout_direction = 1
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -152.0
+offset_right = -152.0
+grow_horizontal = 0
+
+[node name="Label" type="Label" parent="CanvasUI/Control" unique_id=355035182]
+layout_mode = 0
+offset_right = 56.0
+offset_bottom = 23.0
+text = "Gravity"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="CanvasUI/Control/Label" unique_id=1386550563]
+layout_mode = 0
+offset_right = 68.5
+offset_bottom = 31.0
+select_all_on_focus = true
+script = ExtResource("9_2ihbs")
+
+[node name="Tree" type="Tree" parent="CanvasUI/Control" unique_id=1835904025]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 17.0
