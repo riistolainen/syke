@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://cjw6ype2b81ho" path="res://planet.gd" id="5_cbffv"]
 [ext_resource type="Texture2D" uid="uid://c53q60iatey28" path="res://Assets/planet.png" id="8_0m7cd"]
 [ext_resource type="Script" uid="uid://djmfvweiyr6u4" path="res://line_edit.gd" id="9_2ihbs"]
+[ext_resource type="Script" uid="uid://cmv6ru4a3nlae" path="res://tree.gd" id="10_1qy1k"]
 
 [sub_resource type="Gradient" id="Gradient_fbudy"]
 offsets = PackedFloat32Array(0.10526316, 0.71710527)
@@ -112,17 +113,20 @@ layer = 10
 [node name="Control" type="Control" parent="CanvasUI" unique_id=1173332560]
 layout_direction = 1
 layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasUI/Control" unique_id=355035182]
+layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -152.0
-offset_right = -152.0
-grow_horizontal = 0
-
-[node name="Label" type="Label" parent="CanvasUI/Control" unique_id=355035182]
-layout_mode = 0
-offset_right = 56.0
+offset_left = -56.0
 offset_bottom = 23.0
+grow_horizontal = 0
 text = "Gravity"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -135,6 +139,20 @@ select_all_on_focus = true
 script = ExtResource("9_2ihbs")
 
 [node name="Tree" type="Tree" parent="CanvasUI/Control" unique_id=1835904025]
-layout_mode = 0
-offset_right = 16.0
-offset_bottom = 17.0
+z_index = 1
+clip_contents = false
+custom_minimum_size = Vector2(100, 250)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -252.0
+offset_top = -250.0
+offset_right = -2.0
+grow_horizontal = 0
+grow_vertical = 0
+columns = 2
+column_titles_visible = true
+script = ExtResource("10_1qy1k")
